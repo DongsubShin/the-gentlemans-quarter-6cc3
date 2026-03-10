@@ -1,0 +1,48 @@
+{
+  "projectDir": "/Users/dongsub/Documents/Potential/projects/hire-agent/agent-house-bot/generated/the-gentlemans-quarter-53b5c673",
+  "orderId": "b5207604-595d-4789-9916-5da51e7220f0",
+  "input": {
+    "app_name": "the-gentlemans-quarter",
+    "features": [
+      "booking",
+      "walk-in-queue",
+      "client-crm",
+      "sms-reminders",
+      "analytics-basic",
+      "payments"
+    ],
+    "business_info": {
+      "name": "The Gentleman's Quarter",
+      "barber_count": 3,
+      "booking_system": "Booksy",
+      "phone": ""
+    },
+    "design_preferences": {
+      "custom_colors": "dark green and gold"
+    },
+    "message": "Building your project plan now — give me a minute.",
+    "stop_after": "prd"
+  },
+  "completedPhases": [
+    "init",
+    "prd",
+    "design",
+    "database",
+    "backend",
+    "frontend",
+    "integrate",
+    "verify-build"
+  ],
+  "phaseResults": [
+    "Setting up your project: Scaffolded 6 files",
+    "Generating your requirements document: Generated PRD: the-gentlemans-quarter_PRD_260310.md (11887 chars). Sent to client for review.",
+    "Designing your pages: Generated 2 HTML designs: User App, Admin Dashboard",
+    "Setting up your data storage: Generated 10 database files (entities + migration)",
+    "Building the backend: Generated 13 backend files (controllers, services, DTOs)",
+    "Building the user interface: Generated 9 frontend files (pages, components, hooks)",
+    "Wiring frontend to backend APIs: Integration included in frontend build",
+    "Verifying your app builds correctly: BUILD VERIFICATION FAILED: Backend build failed: Command failed: npm run build; Frontend build failed: Command failed: npm run build\nsh: vite: command not found\n"
+  ],
+  "createdAt": "2026-03-10T05:06:41.928Z",
+  "updatedAt": "2026-03-10T05:15:07.143Z"
+}

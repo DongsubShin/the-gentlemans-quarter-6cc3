@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gentleman's Quarter | Premium Barbershop</title>
+    <meta name="description" content="Premium grooming services for the modern gentleman. Book your appointment or join our live walk-in queue.">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconify CDN -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E3A5F',
+                        secondary: '#F59E0B',
+                        background: '#FFFFFF',
+                        card: '#F8FAFC',
+                        body: '#1E293B',
+                        heading: '#0F172A',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'lg': '8px',
+                        'md': '6px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; color: #1E293B; }
+        .logo-text { color: #1E3A5F; font-weight: 700; font-size: 1.25rem; }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Navigation -->
+    <header class="fixed w-full bg-white/95 backdrop-blur-sm z-50 border-b border-slate-100 shadow-sm">
+        <nav class="container mx-auto px-4 h-20 flex items-center justify-between">
+            <a href="#home" class="logo-text">The Gentleman's Quarter</a>
+            
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#services" class="text-body hover:text-primary font-medium transition-colors">Services</a>
+                <a href="#queue" class="text-body hover:text-primary font-medium transition-colors">Live Queue</a>
+                <a href="#booking" class="bg-primary text-white px-6 py-2.5 rounded-md font-medium hover:bg-opacity-90 transition-all shadow-md">Book Now</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-primary text-2xl">
+                <iconify-icon icon="mdi:menu"></iconify-icon>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="pt-32 pb-20 md:pt-48 md:pb-32 bg-slate-50">
+            <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <span class="text-secondary font-bold tracking-wider uppercase text-sm mb-4 block">Established Excellence</span>
+                    <h1 class="text-4xl md:text-6xl font-bold text-heading mb-6 leading-tight">
+                        Precision Grooming for the <span class="text-primary">Modern Gentleman.</span>
+                    </h1>
+                    <p class="text-lg text-body mb-8 max-w-lg">
+                        Experience the perfect blend of traditional barbering and contemporary style. From classic fades to hot towel shaves.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#booking" class="bg-primary text-white px-8 py-4 rounded-md font-bold text-center hover:bg-opacity-90 transition-all shadow-md">Schedule Appointment</a>
+                        <a href="#queue" class="bg-white border-2 border-primary text-primary px-8 py-4 rounded-md font-bold text-center hover:bg-slate-50 transition-all">View Walk-in Queue</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="w-full h-[400px] md:h-[500px] bg-primary rounded-lg overflow-hidden shadow-2xl relative">
+                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=800" alt="Barber Shop Interior" class="w-full h-full object-cover opacity-80">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
+                    </div>
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-lg shadow-xl hidden lg:block">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-secondary/10 p-3 rounded-full">
+                                <iconify-icon icon="mdi:star" class="text-secondary text-2xl"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-heading font-bold">Top Rated</p>
+                                <p class="text-sm text-slate-500">500+ 5-Star Reviews</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-heading mb-4">Our Signature Services</h2>
+                    <div class="w-20 h-1.5 bg-secondary mx-auto rounded-full"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="p-8 bg-card rounded-lg border border-slate-100 hover:shadow-md transition-shadow">
+                        <iconify-icon icon="mdi:content-cut" class="text-4xl text-primary mb-6"></iconify-icon>
+                        <h3 class="text-xl font-bold text-heading mb-2">The Executive Cut</h3>
+                        <p class="text-body mb-4">Precision haircut, shampoo, and style finished with a straight razor neck shave.</p>
+                        <span class="text-2xl font-bold text-primary">$45</span>
+                    </div>
+                    <!-- Service 2 -->
+                    <div class="p-8 bg-card rounded-lg border border-slate-100 hover:shadow-md transition-shadow">
+                        <iconify-icon icon="mdi:face-man-shaving" class="text-4xl text-primary mb-6"></iconify-icon>
+                        <h3 class="text-xl font-bold text-heading mb-2">Classic Hot Shave</h3>
+                        <p class="text-body mb-4">Traditional straight razor shave with hot towels and premium essential oils.</p>
+                        <span class="text-2xl font-bold text-primary">$35</span>
+                    </div>
+                    <!-- Service 3 -->
+                    <div class="p-8 bg-card rounded-lg border border-slate-100 hover:shadow-md transition-shadow">
+                        <iconify-icon icon="mdi:mustache" class="text-4xl text-primary mb-6"></iconify-icon>
+                        <h3 class="text-xl font-bold text-heading mb-2">Beard Sculpting</h3>
+                        <p class="text-body mb-4">Full beard shaping, trimming, and conditioning to match your facial structure.</p>
+                        <span class="text-2xl font-bold text-primary">$25</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Queue Section -->
+        <section id="queue" class="py-24 bg-slate-50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="bg-primary p-6 flex justify-between items-center">
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                            <iconify-icon icon="mdi:clock-fast"></iconify-icon>
+                            Live Walk-In Queue
+                        </h2>
+                        <span class="bg-secondary text-primary px-4 py-1 rounded-full text-sm font-bold">
+                            Est. Wait: 25 Mins
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead>
+                                    <tr class="border-b border-slate-100">
+                                        <th class="py-4 text-slate-500 font-medium">Position</th>
+                                        <th class="py-4 text-slate-500 font-medium">Client Initials</th>
+                                        <th class="py-4 text-slate-500 font-medium">Barber Preference</th>
+                                        <th class="py-4 text-slate-500 font-medium">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-slate-50">
+                                        <td class="py-4 font-bold text-primary">01</td>
+                                        <td class="py-4">J.D.</td>
+                                        <td class="py-4">Alex (Master)</td>
+                                        <td class="py-4"><span class="text-green-600 font-medium flex items-center gap-1"><iconify-icon icon="mdi:circle" class="text-[8px]"></iconify-icon> In Chair</span></td>
+                                    </tr>
+                                    <tr class="border-b border-slate-50">
+                                        <td class="py-4 font-bold text-primary">02</td>
+                                        <td class="py-4">M.S.</td>
+                                        <td class="py-4">Any Barber</td>
+                                        <td class="py-4"><span class="text-secondary font-medium">Next Up</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-4 font-bold text-primary">03</td>
+                                        <td class="py-4">R.W.</td>
+                                        <td class="py-4">Jordan</td>
+                                        <td class="py-4"><span class="text-slate-400">Waiting</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-8 text-center">
+                            <button class="text-primary font-bold hover:underline flex items-center justify-center gap-2 mx-auto">
+                                <iconify-icon icon="mdi:plus-circle"></iconify-icon>
+                                Join the Queue Remotely
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Form Section -->
+        <section id="booking" class="py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto flex flex-col md:flex-row gap-12">
+                    <div class="md:w-1/3">
+                        <h2 class="text-3xl font-bold text-heading mb-6">Book Your Appointment</h2>
+                        <p class="text-body mb-8">Secure your spot with your favorite barber. We recommend booking at least 48 hours in advance for weekends.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-primary">
+                                    <iconify-icon icon="mdi:phone" class="text-xl"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-slate-500">Call Us</p>
+                                    <p class="font-bold text-heading">(555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-primary">
+                                    <iconify-icon icon="mdi:map-marker" class="text-xl"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-slate-500">Location</p>
+                                    <p class="font-bold text-heading">123 Grooming St, Suite 101</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:w-2/3 bg-card p-8 rounded-lg shadow-sm border border-slate-100">
+                        <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-bold text-heading mb-2">Select Service</label>
+                                <select class="w-full p-3 rounded-md border border-slate-200 focus:ring-2 focus:ring-primary focus:outline-none">
+                                    <option>The Executive Cut ($45)</option>
+                                    <option>Classic Hot Shave ($35)</option>
+                                    <option>Beard Sculpting ($25)</option>
+                                    <option>The Full Package ($65)</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold text-heading mb-2">Choose Barber</label>
+                                <select class="w-full p-3 rounded-md border border-slate-200 focus:ring-2 focus:ring-primary focus:outline-none">
+                                    <option>Alex (Master Barber)</option>
+                                    <option>Jordan (Senior Stylist)</option>
+                                    <option>Sam (Classic Specialist)</option>
+                                    <option>First Available</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-heading mb-2">Preferred Date</label>
+                                <input type="date" class="w-full p-3 rounded-md border border-slate-200 focus:ring-2 focus:ring-primary focus:outline-none">
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-bold text-heading mb-2">Available Times</label>
+                                <div class="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                                    <button type="button" class="py-2 border border-slate-200 rounded-md hover:bg-primary hover:text-white transition-colors">09:00 AM</button>
+                                    <button type="button" class="py-2 border border-slate-200 rounded-md hover:bg-primary hover:text-white transition-colors">10:30 AM</button>
+                                    <button type="button" class="py-2 border border-slate-200 rounded-md bg-slate-100 text-slate-400 cursor-not-allowed" disabled>11:00 AM</button>
+                                    <button type="button" class="py-2 border border-slate-200 rounded-md hover:bg-primary hover:text-white transition-colors">01:30 PM</button>
+                                    <button type="button" class="py-2 border border-slate-200 rounded-md hover:bg-primary hover:text-white transition-colors">03:00 PM</button>
+                                    <button type="button" class="py-2 border border-slate-200 rounded-md hover:bg-primary hover:text-white transition-colors">04:30 PM</button>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-2 pt-4">
+                                <button type="submit" class="w-full bg-primary text-white py-4 rounded-md font-bold hover:bg-opacity-90 transition-all shadow-md">
+                                    Confirm Booking
+                                </button>
+                                <p class="text-center text-xs text-slate-400 mt-4">By booking, you agree to our 24-hour cancellation policy.</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <span class="text-white font-bold text-xl mb-6 block">The Gentleman's Quarter</span>
+                    <p class="text-slate-300 mb-6">Elevating the standard of men's grooming since 2015. Quality, precision, and character in every cut.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-2xl hover:text-secondary transition-colors"><iconify-icon icon="mdi:instagram"></iconify-icon></a>
+                        <a href="#" class="text-2xl hover:text-secondary transition-colors"><iconify-icon icon="mdi:facebook"></iconify-icon></a>
+                        <a href="#" class="text-2xl hover:text-secondary transition-colors"><iconify-icon icon="mdi:twitter"></iconify-icon></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-6 text-secondary">Quick Links</h4>
+                    <ul class="space-y-4 text-slate-300">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#queue" class="hover:text-white transition-colors">Live Queue</a></li>
+                        <li><a href="#booking" class="hover:text-white transition-colors">Book Now</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-6 text-secondary">Hours</h4>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex justify-between"><span>Mon - Fri:</span> <span>9:00 AM - 8:00 PM</span></li>
+                        <li class="flex justify-between"><span>Saturday:</span> <span>8:00 AM - 6:00 PM</span></li>
+                        <li class="flex justify-between"><span>Sunday:</span> <span>10:00 AM - 4:00 PM</span></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-6 text-secondary">Newsletter</h4>
+                    <p class="text-sm text-slate-300 mb-4">Get grooming tips and exclusive offers.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email address" class="bg-white/10 border border-white/20 rounded-l-md px-4 py-2 w-full focus:outline-none focus:ring-1 focus:ring-secondary">
+                        <button class="bg-secondary text-primary px-4 py-2 rounded-r-md font-bold hover:bg-opacity-90 transition-all">Join</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-400 text-sm">© 2023 The Gentleman's Quarter. All rights reserved.</p>
+                <div class="flex gap-6 text-sm text-slate-400">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll spy or mobile menu logic could go here
+        console.log("The Gentleman's Quarter UI Loaded");
+    </script>
+</body>
+</html>

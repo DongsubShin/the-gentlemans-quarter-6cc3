@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: tgq-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: tgq_admin
+      POSTGRES_PASSWORD: tgq_password
+      POSTGRES_DB: gentlemans_quarter
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: tgq-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:

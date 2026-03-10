@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | The Gentleman's Quarter</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconify CDN -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E3A5F',
+                        secondary: '#F59E0B',
+                        background: '#FFFFFF',
+                        card: '#F8FAFC',
+                        bodyText: '#1E293B',
+                        headingText: '#0F172A',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'lg': '8px',
+                        'md': '6px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; color: #1E293B; background-color: #FFFFFF; }
+        .sidebar-link.active { background-color: #F1F5F9; color: #1E3A5F; border-right: 4px solid #1E3A5F; }
+        .section-panel { display: none; }
+        .section-panel.active { display: block; }
+    </style>
+</head>
+<body class="bg-white">
+
+    <div class="flex h-screen overflow-hidden">
+        <!-- SIDEBAR -->
+        <aside class="w-60 bg-card border-r border-slate-200 flex flex-col shrink-0">
+            <div class="p-6">
+                <span class="text-primary font-bold text-xl tracking-tight">The Gentleman's Quarter</span>
+            </div>
+            
+            <nav class="flex-1 px-4 space-y-1 mt-4">
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2">Main Menu</p>
+                <button onclick="showSection('dashboard', this)" class="sidebar-link active w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors hover:bg-slate-100">
+                    <iconify-icon icon="lucide:layout-dashboard" class="text-lg"></iconify-icon>
+                    Dashboard
+                </button>
+                <button onclick="showSection('queue', this)" class="sidebar-link w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors hover:bg-slate-100">
+                    <iconify-icon icon="lucide:users-round" class="text-lg"></iconify-icon>
+                    Queue Management
+                </button>
+                <button onclick="showSection('clients', this)" class="sidebar-link w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors hover:bg-slate-100">
+                    <iconify-icon icon="lucide:contact-2" class="text-lg"></iconify-icon>
+                    Client CRM
+                </button>
+                <button onclick="showSection('analytics', this)" class="sidebar-link w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors hover:bg-slate-100">
+                    <iconify-icon icon="lucide:bar-chart-3" class="text-lg"></iconify-icon>
+                    Analytics
+                </button>
+                
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mt-8 mb-2 px-2">System</p>
+                <button onclick="showSection('settings', this)" class="sidebar-link w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors hover:bg-slate-100">
+                    <iconify-icon icon="lucide:message-square" class="text-lg"></iconify-icon>
+                    SMS Notifications
+                </button>
+                <button class="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors hover:bg-slate-100">
+                    <iconify-icon icon="lucide:settings" class="text-lg"></iconify-icon>
+                    Shop Settings
+                </button>
+            </nav>
+
+            <div class="p-4 border-t border-slate-200">
+                <div class="flex items-center gap-3 px-2">
+                    <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-xs font-bold">JD</div>
+                    <div class="flex-1 overflow-hidden">
+                        <p class="text-sm font-bold text-headingText truncate">James Doe</p>
+                        <p class="text-xs text-slate-500 truncate">Admin</p>
+                    </div>
+                    <button class="text-slate-400 hover:text-primary">
+                        <iconify-icon icon="lucide:log-out"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            <!-- TOP HEADER -->
+            <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 shrink-0">
+                <div class="flex items-center gap-4">
+                    <nav class="flex text-sm text-slate-500" aria-label="Breadcrumb">
+                        <ol class="flex items-center space-x-2">
+                            <li>Admin</li>
+                            <li><iconify-icon icon="lucide:chevron-right" class="text-xs"></iconify-icon></li>
+                            <li class="font-medium text-headingText" id="breadcrumb-current">Dashboard</li>
+                        </ol>
+                    </nav>
+                </div>
+                
+                <div class="flex items-center gap-6">
+                    <div class="relative">
+                        <iconify-icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></iconify-icon>
+                        <input type="text" placeholder="Search clients or bookings..." class="pl-10 pr-4 py-1.5 bg-slate-100 border-none rounded-md text-sm w-64 focus:ring-2 focus:ring-primary/20 outline-none">
+                    </div>
+                    <button class="relative text-slate-500 hover:text-primary">
+                        <iconify-icon icon="lucide:bell" class="text-xl"></iconify-icon>
+                        <span class="absolute -top-1 -right-1 w-2 h-2 bg-secondary rounded-full border-2 border-white"></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- SCROLLABLE CONTENT AREA -->
+            <main class="flex-1 overflow-y-auto p-8">
+                
+                <!-- SECTION: DASHBOARD OVERVIEW -->
+                <section id="dashboard-section" class="section-panel active">
+                    <div class="mb-8">
+                        <h1 class="text-2xl font-bold text-headingText">Daily Overview</h1>
+                        <p class="text-slate-500">Welcome back, James. Here's what's happening today.</p>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-card p-6 rounded-lg shadow-sm border border-slate-100">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="p-2 bg-blue-50 text-primary rounded-md">
+                                    <iconify-icon icon="lucide:calendar-check" class="text-xl"></iconify-icon>
+                                </div>
+                                <span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded">+12%</span>
+                            </div>
+                            <p class="text-sm text-slate-500 font-medium">Bookings Today</p>
+                            <h3 class="text-2xl font-bold text-headingText">24</h3>
+                        </div>
+                        <div class="bg-card p-6 rounded-lg shadow-sm border border-slate-100">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="p-2 bg-amber-50 text-secondary rounded-md">
+                                    <iconify-icon icon="lucide:banknote" class="text-xl"></iconify-icon>
+                                </div>
+                                <span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded">+8%</span>
+                            </div>
+                            <p class="text-sm text-slate-500 font-medium">Revenue Today</p>
+                            <h3 class="text-2xl font-bold text-headingText">$1,140</h3>
+                        </div>
+                        <div class="bg-card p-6 rounded-lg shadow-sm border border-slate-100">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="p-2 bg-red-50 text-red-600 rounded-md">
+                                    <iconify-icon icon="lucide:user-x" class="text-xl"></iconify-icon>
+                                </div>
+                                <span class="text-xs font-bold text-red-600 bg-red-50 px-2 py-1 rounded">-2%</span>
+                            </div>
+                            <p class="text-sm text-slate-500 font-medium">No-Show Rate</p>
+                            <h3 class="text-2xl font-bold text-headingText">4.2%</h3>
+                        </div>
+                        <div class="bg-card p-6 rounded-lg shadow-sm border border-slate-100">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="p-2 bg-slate-100 text-slate-600 rounded-md">
+                                    <iconify-icon icon="lucide:clock" class="text-xl"></iconify-icon>
+                                </div>
+                                <span class="text-xs font-bold text-slate-400 bg-slate-50 px-2 py-1 rounded">Avg</span>
+                            </div>
+                            <p class="text-sm text-slate-500 font-medium">Wait Time</p>
+                            <h3 class="text-2xl font-bold text-headingText">18 min</h3>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Chart -->
+                        <div class="lg:col-span-2 bg-card p-6 rounded-lg shadow-sm border border-slate-100">
+                            <h3 class="font-bold text-headingText mb-6">Weekly Performance</h3>
+                            <canvas id="revenueChart" height="250"></canvas>
+                        </div>
+                        <!-- Today's Barbers -->
+                        <div class="bg-card p-6 rounded-lg shadow-sm border border-slate-100">
+                            <h3 class="font-bold text-headingText mb-6">Staff Status</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" class="w-10 h-10 rounded-full bg-slate-200" alt="Barber">
+                                        <div>
+                                            <p class="text-sm font-bold">Marcus V.</p>
+                                            <p class="text-xs text-slate-500">8 appointments</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded uppercase">Active</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Julian" class="w-10 h-10 rounded-full bg-slate-200" alt="Barber">
+                                        <div>
+                                            <p class="text-sm font-bold">Julian R.</p>
+                                            <p class="text-xs text-slate-500">6 appointments</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded uppercase">Active</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Leo" class="w-10 h-10 rounded-full bg-slate-200" alt="Barber">
+                                        <div>
+                                            <p class="text-sm font-bold">Leo K.</p>
+                                            <p class="text-xs text-slate-500">10 appointments</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-1 bg-amber-100 text-amber-700 text-[10px] font-bold rounded uppercase">On Break</span>
+                                </div>
+                            </div>
+                            <button class="w-full mt-8 py-2 text-sm font-bold text-primary border border-primary rounded-md hover:bg-primary hover:text-white transition-colors">
+                                Manage Schedule
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: QUEUE MANAGEMENT -->
+                <section id="queue-section" class="section-panel">
+                    <div class="flex justify-between items-end mb-8">
+                        <div>
+                            <h1 class="text-2xl font-bold text-headingText">Live Queue</h1>
+                            <p class="text-slate-500">Manage walk-ins and upcoming appointments.</p>
+                        </div>
+                        <button class="bg-primary text-white px-4 py-2 rounded-md text-sm font-bold flex items-center gap-2">
+                            <iconify-icon icon="lucide:plus"></iconify-icon> Add Walk-in
+                        </button>
+                    </div>
+
+                    <div class="bg-card rounded-lg shadow-sm border border-slate-100 overflow-hidden">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200">
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Position</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Client</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Service</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Barber</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Wait Time</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr>
+                                    <td class="px-6 py-4 font-bold text-primary">#1</td>
+                                    <td class="px-6 py-4">
+                                        <div class="font-bold">Robert Chen</div>
+                                        <div class="text-xs text-slate-500">Walk-in</div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm">Classic Cut + Beard</td>
+                                    <td class="px-6 py-4 text-sm">Marcus V.</td>
+                                    <td class="px-6 py-4 text-sm font-medium text-secondary">Ready Now</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-primary font-bold text-sm hover:underline">Start Session</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 font-bold text-slate-400">#2</td>
+                                    <td class="px-6 py-4">
+                                        <div class="font-bold">Michael Scott</div>
+                                        <div class="text-xs text-slate-500">Appt: 2:30 PM</div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm">Skin Fade</td>
+                                    <td class="px-6 py-4 text-sm">Leo K.</td>
+                                    <td class="px-6 py-4 text-sm">12 mins</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-slate-400 hover:text-primary"><iconify-icon icon="lucide:more-vertical"></iconify-icon></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 font-bold text-slate-400">#3</td>
+                                    <td class="px-6 py-4">
+                                        <div class="font-bold">David Miller</div>
+                                        <div class="text-xs text-slate-500">Walk-in</div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm">Buzz Cut</td>
+                                    <td class="px-6 py-4 text-sm">Any Barber</td>
+                                    <td class="px-6 py-4 text-sm">25 mins</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-slate-400 hover:text-primary"><iconify-icon icon="lucide:more-vertical"></iconify-icon></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- SECTION: CLIENT CRM -->
+                <section id="clients-section" class="section-panel">
+                    <div class="flex justify-between items-end mb-8">
+                        <div>
+                            <h1 class="text-2xl font-bold text-headingText">Client Directory</h1>
+                            <p class="text-slate-500">Manage your customer relationships and history.</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <button class="bg-white border border-slate-200 text-slate-700 px-4 py-2 rounded-md text-sm font-bold flex items-center gap-2">
+                                <iconify-icon icon="lucide:download"></iconify-icon> Export
+                            </button>
+                            <button class="bg-primary text-white px-4 py-2 rounded-md text-sm font-bold flex items-center gap-2">
+                                <iconify-icon icon="lucide:user-plus"></iconify-icon> New Client
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-card rounded-lg shadow-sm border border-slate-100 overflow-hidden">
+                        <div class="p-4 border-b border-slate-200 bg-white flex gap-4">
+                            <div class="relative flex-1">
+                                <iconify-icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></iconify-icon>
+                                <input type="text" placeholder="Search by name, email, or phone..." class="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-md text-sm outline-none focus:ring-2 focus:ring-primary/20">
+                            </div>
+                            <select class="border border-slate-200 rounded-md text-sm px-4 py-2 outline-none">
+                                <option>All Clients</option>
+                                <option>VIP</option>
+                                <option>New This Month</option>
+                                <option>Inactive</option>
+                            </select>
+                        </div>
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200">
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Name</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Contact</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Last Visit</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Total Spent</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr>
+                                    <td class="px-6 py-4">
+                                        <div class="font-bold text-headingText">Arthur Morgan</div>
+                                        <div class="text-xs text-secondary font-bold uppercase tracking-tighter">VIP Member</div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm">
+                                        <div>arthur@outlaw.com</div>
+                                        <div class="text-slate-500">(555) 123-4567</div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm">Oct 12, 2023</td>
+                                    <td class="px-6 py-4 text-sm font-bold">$840.00</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-slate-400 hover:text-primary px-2"><iconify-icon icon="lucide:edit-3"></iconify-icon></button>
+                                        <button class="text-slate-400 hover:text-primary px-2"><iconify-icon icon="lucide:history"></iconify-icon></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4">
+                                        <div class="font-bold text-headingText">John Marston</div>
+                                        <div class="text-xs text-slate-400 font-bold uppercase tracking-tighter">Regular</div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm">
+                                        <div>john@ranch.com</div>
+                                        <div class="text-slate-500">(555) 987-6543</div>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm">Oct 05, 2023</td>
+                                    <td class="px-6 py-4 text-sm font-bold">$320.00</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-slate-400 hover:text-primary px-2"><iconify-icon icon="lucide:edit-3"></iconify-icon></button>
+                                        <button class="text-slate-400 hover:text-primary px-2"><iconify-icon icon="lucide:history"></iconify-icon></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="p-4 bg-white border-t border-slate-200 flex items-center justify-between">
+                            <span class="text-sm text-slate-500">Showing 1-2 of 142 clients</span>
+                            <div class="flex gap-2">
+                                <button class="px-3 py-1 border border-slate-200 rounded text-sm disabled:opacity-50" disabled>Prev</button>
+                                <button class="px-3 py-1 border border-slate-200 rounded text-sm hover:bg-slate-50">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: ANALYTICS -->
+                <section id="analytics-section" class="section-panel">
+                    <div class="mb-8">
+                        <h1 class="text-2xl font-bold text-headingText">Business Analytics</h1>
+                        <p class="text-slate-500">Deep dive into your shop's growth and trends.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div class="bg-card p-6 rounded-lg shadow-sm border border-slate-100">
+                            <h3 class="font-bold text-headingText mb-6">Revenue by Service</h3>
+                            <canvas id="serviceChart" height="300"></canvas>
+                        </div>
+                        <div class="bg-card p-6 rounded-lg shadow-sm border border-slate-100">
+                            <h3 class="font-bold text-headingText mb-6">Booking Volume (Monthly)</h3>
+                            <canvas id="bookingChart" height="300"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: SMS SETTINGS -->
+                <section id="settings-section" class="section-panel">
+                    <div class="mb-8">
+                        <h1 class="text-2xl font-bold text-headingText">SMS Notification Settings</h1>
+                        <p class="text-slate-500">Automate your client communication and reminders.</p>
+                    </div>
+
+                    <div class="max-w-3xl space-y-6">
+                        <div class="bg-card p-6 rounded-lg shadow-sm border border-slate-100">
+                            <div class="flex items-center justify-between mb-6">
+                                <div>
+                                    <h3 class="font-bold text-headingText">Appointment Reminders</h3>
+                                    <p class="text-sm text-slate-500">Send an automated SMS 24 hours before appointment.</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" value="" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">Message Template</label>
+                                    <textarea rows="3" class="w-full p-3 border border-slate-200 rounded-md text-sm focus:ring-2 focus:ring-primary/20 outline-none">Hi {{client_name}}, this is a reminder for your appointment at The Gentleman's Quarter on {{date}} at {{time}}. See you then!</textarea>
+                                    <p class="text-[10px] text-slate-400 mt-1">Available tags: {{client_name}}, {{date}}, {{time}}, {{barber_name}}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-card p-6 rounded-lg shadow-sm border border-slate-100">
+                            <div class="flex items-center justify-between mb-6">
+                                <div>
+                                    <h3 class="font-bold text-headingText">Queue Updates</h3>
+                                    <p class="text-sm text-slate-500">Notify walk-ins when they are next in line.</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" value="" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Message Template</label>
+                                <textarea rows="2" class="w-full p-3 border border-slate-200 rounded-md text-sm focus:ring-2 focus:ring-primary/20 outline-none">You're next! Please head to the shop, {{barber_name}} is ready for you.</textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button class="bg-primary text-white px-8 py-2.5 rounded-md font-bold hover:opacity-90 transition-opacity">
+                                Save Settings
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Section Switching Logic
+        function showSection(sectionId, element) {
+            // Hide all sections
+            document.querySelectorAll('.section-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            
+            // Show target section
+            document.getElementById(sectionId + '-section').classList.add('active');
+            
+            // Update sidebar active state
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            if(element) element.classList.add('active');
+
+            // Update breadcrumb
+            const breadcrumb = document.getElementById('breadcrumb-current');
+            breadcrumb.innerText = sectionId.charAt(0).toUpperCase() + sectionId.slice(1).replace('-', ' ');
+
+            // Re-render charts if needed (to fix sizing issues in hidden containers)
+            if(sectionId === 'analytics') {
+                renderAnalyticsCharts();
+            }
+        }
+
+        // Charts Initialization
+        const ctxRevenue = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctxRevenue, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Revenue ($)',
+                    data: [850, 920, 780, 1100, 1450, 1800, 1200],
+                    borderColor: '#1E3A5F',
+                    backgroundColor: 'rgba(30, 58, 95, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, grid: { display: false } }, x: { grid: { display: false } } }
+            }
+        });
+
+        function renderAnalyticsCharts() {
+            const ctxService = document.getElementById('serviceChart').getContext('2d');
+            if (window.servChart) window.servChart.destroy();
+            window.servChart = new Chart(ctxService, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Haircuts', 'Beard Trim', 'Shaves', 'Combos'],
+                    datasets: [{
+                        data: [55, 15, 10, 20],
+                        backgroundColor: ['#1E3A5F', '#F59E0B', '#334155', '#94A3B8']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            const ctxBooking = document.getElementById('bookingChart').getContext('2d');
+            if (window.bookChart) window.bookChart.destroy();
+            window.bookChart = new Chart(ctxBooking, {
+                type: 'bar',
+                data: {
+                    labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+                    datasets: [{
+                        label: 'Bookings',
+                        data: [320, 380, 410, 390, 450],
+                        backgroundColor: '#1E3A5F'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+        }
+    </script>
+</body>
+</html>

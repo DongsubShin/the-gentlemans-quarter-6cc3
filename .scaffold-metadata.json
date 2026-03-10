@@ -1,0 +1,21 @@
+{
+  "projectId": "0cd16630",
+  "appName": "the-gentlemans-quarter",
+  "businessName": "The Gentleman's Quarter",
+  "features": [
+    "booking",
+    "walk-in-queue",
+    "client-crm",
+    "sms-reminders",
+    "analytics-basic",
+    "payments"
+  ],
+  "businessInfo": {
+    "name": "The Gentleman's Quarter",
+    "barber_count": 3,
+    "booking_system": "Booksy",
+    "phone": ""
+  },
+  "generatedDir": "/Users/dongsub/Documents/Potential/projects/hire-agent/agent-house-bot/generated/the-gentlemans-quarter-53b5c673",
+  "createdAt": "2026-03-10T05:07:02.669Z"
+}
